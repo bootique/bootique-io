@@ -341,7 +341,7 @@ public void configure(Binder binder) {
 public void configure(Binder binder) {
     MappedServlet&lt;?&gt; s = MappedServlet
             .ofStatic("/") <i class="conum" data-value="1"></i><b>(1)</b>
-            .resourceBase("classpath:docroot") <i class="conum" data-value="2"></i><b>(2)</b>
+            .baseResource("classpath:docroot") <i class="conum" data-value="2"></i><b>(2)</b>
             .name("docroot") <i class="conum" data-value="3"></i><b>(3)</b>
             .build();
 
@@ -368,7 +368,7 @@ public void configure(Binder binder) {
     </table>
    </div>
    <div class="paragraph">
-    <p>You can publish as many locations as needed. If a location is not known at compile time, it can alternatively be defined in the app configuration with <code>resourceBase</code> servlet parameter:</p>
+    <p>You can publish as many locations as needed. If a location is not known at compile time, it can alternatively be defined in the app configuration with <code>baseResource</code> servlet parameter:</p>
    </div>
    <div class="listingblock">
     <div class="content">
@@ -378,7 +378,7 @@ public void configure(Binder binder) {
       params:
         # This follows Bootique resource URL format
         # and can be a "classpath:" URL or a filesystem path
-        resourceBase: "classpath:com/example/docroot"</code></pre>
+        baseResource: "classpath:com/example/docroot"</code></pre>
     </div>
    </div>
    <div class="paragraph">
@@ -433,7 +433,7 @@ public void configure(Binder binder) {
    <div class="listingblock">
     <div class="content">
      <pre class="highlight"><code class="language-yaml yaml" data-lang="yaml">jetty:
-  staticResourceBase: "classpath:com/example/docroot"</code></pre>
+  baseResource: "classpath:com/example/docroot"</code></pre>
     </div>
    </div>
    <div class="admonitionblock note">
@@ -441,7 +441,7 @@ public void configure(Binder binder) {
      <tbody>
       <tr>
        <td class="icon"><i class="fa fa-info-circle fa-2x" title="Note"></i></td>
-       <td class="content"><code>staticResourceBase</code> is really redundant in most (all?) situations, so hopefully you will never need to use it.</td>
+       <td class="content"><code>baseResource</code> is really redundant in most (all?) situations, so hopefully you will never need to use it.</td>
       </tr>
      </tbody>
     </table>
@@ -758,6 +758,14 @@ public void test() {
     <tbody>
      <tr>
       <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>baseResource</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock">none</p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock">This setting is used in conjunction with <a href="#serving-static-files">"default" servlet</a> that serves "static" resources. It defines a base location for static resources of the Jetty context. It can be a filesystem path, a URL or a special “classpath:” URL. The last option gives the ability to bundle resources in the app, not unlike a JavaEE .war file. For security reasons this property has to be set explicitly. There’s no default.</p></td>
+     </tr>
+     <tr>
+      <td class="tableblock halign-left valign-top">
        <p class="tableblock"><code>compression</code></p></td>
       <td class="tableblock halign-left valign-top">
        <p class="tableblock"><code>true</code></p></td>
@@ -842,7 +850,7 @@ public void test() {
       <td class="tableblock halign-left valign-top">
        <p class="tableblock">none</p></td>
       <td class="tableblock halign-left valign-top">
-       <p class="tableblock">This setting is used in conjunction with <a href="#serving-static-files">"default" servlet</a> that serves "static" resources. It defines a base location for static resources of the Jetty context. It can be a filesystem path, a URL or a special “classpath:” URL. The last option gives the ability to bundle resources in the app, not unlike a JavaEE .war file. For security reasons this property has to be set explicitly. There’s no default.</p></td>
+       <p class="tableblock"><strong>Deprecated</strong> since 4.0, use <code>baseResource</code> instead.</p></td>
      </tr>
      <tr>
       <td class="tableblock halign-left valign-top">
@@ -1060,7 +1068,7 @@ public void test() {
         p4: v4
     default:
       params:
-        resourceBase: /var/www/html</code></pre>
+        baseResource: /var/www/html</code></pre>
      </div>
     </div>
     <div class="paragraph">
