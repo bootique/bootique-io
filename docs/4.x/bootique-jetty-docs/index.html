@@ -730,7 +730,7 @@ public void test() {
     <div class="content">
      <pre class="highlight"><code class="language-yaml yaml" data-lang="yaml">jetty:
   context: "/myapp"
-  maxThreads: 100
+  maxRequestCount: 100
   params:
     a: a1
     b: b2</code></pre>
@@ -806,11 +806,27 @@ public void test() {
      </tr>
      <tr>
       <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>maxRequestCount</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>200</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock">Maximum number of requests processed concurrently. Requests over the limit are suspended until the running ones complete. Only used in the virtual threads mode (the default). If not set, <code>maxThreads</code> is used in its place.</p></td>
+     </tr>
+     <tr>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>maxSuspendedRequestCount</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>1024</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock">Maximum number of requests suspended while waiting for <code>maxRequestCount</code> requests to complete. Requests over this limit are rejected with status 503. Only used in the virtual threads mode (the default).</p></td>
+     </tr>
+     <tr>
+      <td class="tableblock halign-left valign-top">
        <p class="tableblock"><code>maxThreads</code></p></td>
       <td class="tableblock halign-left valign-top">
        <p class="tableblock"><code>200</code></p></td>
       <td class="tableblock halign-left valign-top">
-       <p class="tableblock">Maximum number of request processing threads in the pool.</p></td>
+       <p class="tableblock"><strong>Deprecated</strong> since 4.0. In the platform threads mode (<code>platformThreads: true</code>), the maximum number of request processing threads in the pool. In the virtual threads mode, used as <code>maxRequestCount</code> if that is not set.</p></td>
      </tr>
      <tr>
       <td class="tableblock halign-left valign-top">
@@ -818,7 +834,7 @@ public void test() {
       <td class="tableblock halign-left valign-top">
        <p class="tableblock"><code>4</code></p></td>
       <td class="tableblock halign-left valign-top">
-       <p class="tableblock">Initial number of request processing threads in the pool.</p></td>
+       <p class="tableblock"><strong>Deprecated</strong> since 4.0. In the platform threads mode (<code>platformThreads: true</code>), the initial number of request processing threads in the pool. Ignored in the virtual threads mode.</p></td>
      </tr>
      <tr>
       <td class="tableblock halign-left valign-top">
@@ -827,6 +843,14 @@ public void test() {
        <p class="tableblock">empty map</p></td>
       <td class="tableblock halign-left valign-top">
        <p class="tableblock">A map of arbitrary key/value parameters that are used as "init" parameters of the ServletContext.</p></td>
+     </tr>
+     <tr>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>platformThreads</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><code>false</code></p></td>
+      <td class="tableblock halign-left valign-top">
+       <p class="tableblock"><strong>Deprecated</strong> since 4.0. Whether requests are processed on platform threads instead of virtual threads. Setting it to <code>true</code> switches to the platform threads mode, where the thread pool is sized by <code>maxThreads</code> and <code>minThreads</code>, as in Bootique 3.x. This is a temporary fallback that will be removed in the future.</p></td>
      </tr>
      <tr>
       <td class="tableblock halign-left valign-top">
